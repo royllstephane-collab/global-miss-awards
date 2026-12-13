@@ -6,7 +6,7 @@ const candidates = [
   {
     number: "01",
     name: "EKAMBI DJABEA OSCARINE ALYSSON",
-    image: "/candidates/candidate-1.jpeg",
+    image: "/Candidates/candidate-1.jpeg",
     subtitle: "Proud of her Bassa and Ewondo heritage",
     university: "Zhejiang A&F University",
     description: `I am EKAMBI DJABEA OSCARINE ALYSSON, a student at Zhejiang A&F University, currently living in Lin'an, China.
@@ -28,7 +28,7 @@ One girl, two heritages, one source of pride: Africa!`,
   {
     number: "02",
     name: "KUETCHE MEKUE GRACE MANUELLA",
-    image: "/candidates/candidate-2.jpeg",
+    image: "/Candidates/candidate-2.jpeg",
     subtitle: "Proud daughter of Cameroon's Western Region",
     university: "Zhejiang University of Media and Communications",
     description: `My name is KUETCHE MEKUE GRACE MANUELLA. I am 20 years old, originally from the Western Region of Cameroon, and I am a Chinese language student at Zhejiang University of Media and Communications.
