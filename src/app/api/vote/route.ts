@@ -2,7 +2,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { createHash, randomBytes } from "crypto";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
 
-
 const COOKIE_NAME = "miss_hka_voter";
 
 const COOKIE_OPTIONS = {
@@ -32,17 +31,32 @@ export async function GET(request: NextRequest) {
         .eq("candidate_id", 2),
     ]);
 
-  if (candidate1.error || candidate2.error) {
-  console.error("SUPABASE DIAGNOSTIC:", JSON.stringify({
-    candidate1: candidate1.error,
-    candidate2: candidate2.error,
-  }));
+    if (candidate1.error || candidate2.error) {
+      console.error("SUPABASE DIAGNOSTIC:", {
+        candidate1: candidate1.error
+          ? {
+              message: candidate1.error.message,
+              code: candidate1.error.code,
+              details: candidate1.error.details,
+              hint: candidate1.error.hint,
+              status: candidate1.status,
+              statusText: candidate1.statusText,
+            }
+          : null,
+        candidate2: candidate2.error
+          ? {
+              message: candidate2.error.message,
+              code: candidate2.error.code,
+              details: candidate2.error.details,
+              hint: candidate2.error.hint,
+              status: candidate2.status,
+              statusText: candidate2.statusText,
+            }
+          : null,
+      });
 
-  throw new Error("Unable to retrieve vote counts.");
-}
-
-  throw new Error("Unable to retrieve vote counts.");
-}
+      throw new Error("Unable to retrieve vote counts.");
+    }
 
     const existingToken = request.cookies.get(COOKIE_NAME)?.value;
     const validToken =
@@ -71,6 +85,7 @@ export async function GET(request: NextRequest) {
     );
   }
 }
+
 // Record the final vote.
 export async function POST(request: NextRequest) {
   try {
