@@ -33,8 +33,13 @@ export async function GET(request: NextRequest) {
     ]);
 
     if (candidate1.error || candidate2.error) {
-      throw new Error("Unable to retrieve vote counts.");
-    }
+  console.error("SUPABASE ERROR:", {
+    candidate1: candidate1.error,
+    candidate2: candidate2.error,
+  });
+
+  throw new Error("Unable to retrieve vote counts.");
+}
 
     const existingToken = request.cookies.get(COOKIE_NAME)?.value;
     const validToken =
