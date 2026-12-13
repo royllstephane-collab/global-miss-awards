@@ -19,6 +19,10 @@ function hashToken(token: string) {
 // Create the voter's cookie on their first visit.
 export async function GET(request: NextRequest) {
   try {
+    console.log("ENV CHECK:", {
+  hasUrl: Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL),
+  hasServiceKey: Boolean(process.env.SUPABASE_SERVICE_ROLE_KEY),
+});
     const [candidate1, candidate2] = await Promise.all([
       supabaseAdmin
         .from("votes")
