@@ -32,11 +32,14 @@ export async function GET(request: NextRequest) {
         .eq("candidate_id", 2),
     ]);
 
-    if (candidate1.error || candidate2.error) {
-  console.error("SUPABASE ERROR:", {
+  if (candidate1.error || candidate2.error) {
+  console.error("SUPABASE DIAGNOSTIC:", JSON.stringify({
     candidate1: candidate1.error,
     candidate2: candidate2.error,
-  });
+  }));
+
+  throw new Error("Unable to retrieve vote counts.");
+}
 
   throw new Error("Unable to retrieve vote counts.");
 }
